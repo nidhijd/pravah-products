@@ -1,0 +1,6 @@
+# Replace the zeros with the full pravah-pipeline commit id after pravah-pipeline has a real commit.
+pipeline_revision: "0000000000000000000000000000000000000000"
+ghcr_organization: company
+allowed_targets: [docker]
+notification_channel: demo
+default_deadline_seconds: 60

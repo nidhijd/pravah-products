@@ -1,0 +1,20 @@
+product: demo
+repositories:
+  - name: company/pravah-demo-service
+    rebuild_on_merge: false
+programs:
+  - name: web
+    repository: company/pravah-demo-service
+    dependencies: []
+    dockerfile: Dockerfile
+    settings: deploy/web.yml
+stages:
+  - name: production
+    deploy: docker
+    host: runner
+    timeout_seconds: 60
+    checks:
+      - type: health
+        address: http://127.0.0.1:8080/health
+        status: 200
+        retry_seconds: 10
