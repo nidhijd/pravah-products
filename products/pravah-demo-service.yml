@@ -1,11 +1,11 @@
 product: pravah-demo-service
 pipeline_revision: "a29dbef6ed73a2520560fb5da49e25acc737c991"
 repositories:
-  - name: company/pravah-demo-service
+  - name: nidhijd/pravah-demo-service
     rebuild_on_merge: true
 programs:
   - name: web
-    repository: company/pravah-demo-service
+    repository: nidhijd/pravah-demo-service
     dependencies: []
     dockerfile: Dockerfile
     settings: deploy/web.yml
