@@ -1,7 +1,8 @@
-product: demo
+product: pravah-demo-service
+pipeline_revision: "9b17cc4e41a66affef8ff4bab0fae3cc91ee06bd"
 repositories:
   - name: company/pravah-demo-service
-    rebuild_on_merge: false
+    rebuild_on_merge: true
 programs:
   - name: web
     repository: company/pravah-demo-service
@@ -11,7 +12,7 @@ programs:
 stages:
   - name: production
     deploy: docker
-    host: runner
+    host: pravah-runner
     timeout_seconds: 60
     checks:
       - type: health
