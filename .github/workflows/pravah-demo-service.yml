@@ -21,7 +21,7 @@ jobs:
     - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
       with:
         repository: nidhijd/pravah-pipeline
-        ref: 9b17cc4e41a66affef8ff4bab0fae3cc91ee06bd
+        ref: 4fdc6bc6c440b59fa619093dc248e6585647c054
         path: pipeline
     - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
       with:
@@ -31,7 +31,7 @@ jobs:
   freeze:
     needs:
     - validate
-    uses: nidhijd/pravah-pipeline/.github/workflows/freeze.yml@9b17cc4e41a66affef8ff4bab0fae3cc91ee06bd
+    uses: nidhijd/pravah-pipeline/.github/workflows/freeze.yml@4fdc6bc6c440b59fa619093dc248e6585647c054
     with:
       product: pravah-demo-service
       repository: ${{ inputs.repository }}
@@ -39,17 +39,69 @@ jobs:
   build:
     needs:
     - freeze
+    name: build ${{ matrix.program }}
     runs-on: self-hosted
     permissions:
       contents: read
       packages: write
+    strategy:
+      fail-fast: true
+      matrix:
+        program:
+        - web
     steps:
-    - name: Build images
-      run: echo "docker/build-push-action is not pinned to a commit, so this job cannot build images yet."; exit 1
+    - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+    - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      with:
+        repository: nidhijd/pravah-pipeline
+        ref: 4fdc6bc6c440b59fa619093dc248e6585647c054
+        path: pipeline
+    - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+      with:
+        python-version: '3.12'
+    - run: pip install pyyaml
+    - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+      with:
+        name: build-plan
+    - id: prepare
+      env:
+        PRAVAH_PROGRAM: ${{ matrix.program }}
+        GITHUB_TOKEN: ${{ github.token }}
+      run: python pipeline/scripts/build_job.py prepare
+    - uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550
+      with:
+        registry: ghcr.io
+        username: ${{ github.actor }}
+        password: ${{ github.token }}
+    - uses: docker/setup-buildx-action@bb05f3f5519dd87d3ba754cc423b652a5edd6d2c
+    - id: push
+      uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc
+      env:
+        DOCKER_BUILD_RECORD_UPLOAD: 'false'
+      with:
+        context: ${{ steps.prepare.outputs.context }}
+        file: ${{ steps.prepare.outputs.file }}
+        build-contexts: ${{ steps.prepare.outputs.build_contexts }}
+        labels: ${{ steps.prepare.outputs.labels }}
+        provenance: false
+        sbom: false
+        outputs: type=registry,name=${{ steps.prepare.outputs.image }},push-by-digest=true,name-canonical=true,push=true
+    - name: Verify digest is readable
+      run: docker buildx imagetools inspect ${{ steps.prepare.outputs.image }}@${{ steps.push.outputs.digest }}
+    - env:
+        PRAVAH_PROGRAM: ${{ matrix.program }}
+        PRAVAH_DIGEST: ${{ steps.push.outputs.digest }}
+      run: python pipeline/scripts/build_job.py record
+    - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+      with:
+        name: build-result-${{ matrix.program }}-${{ github.run_attempt }}
+        path: ${{ matrix.program }}.json
+        if-no-files-found: error
+        retention-days: 1
   assemble:
     needs:
     - build
-    uses: nidhijd/pravah-pipeline/.github/workflows/assemble.yml@9b17cc4e41a66affef8ff4bab0fae3cc91ee06bd
+    uses: nidhijd/pravah-pipeline/.github/workflows/assemble.yml@4fdc6bc6c440b59fa619093dc248e6585647c054
     with:
       product: pravah-demo-service
   stage-production:
@@ -59,7 +111,7 @@ jobs:
       group: pravah:pravah-demo-service:production
       queue: max
       cancel-in-progress: false
-    uses: nidhijd/pravah-pipeline/.github/workflows/stage.yml@9b17cc4e41a66affef8ff4bab0fae3cc91ee06bd
+    uses: nidhijd/pravah-pipeline/.github/workflows/stage.yml@4fdc6bc6c440b59fa619093dc248e6585647c054
     name: production
     permissions:
       contents: write
