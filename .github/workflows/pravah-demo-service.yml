@@ -21,17 +21,18 @@ jobs:
     - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
       with:
         repository: nidhijd/pravah-pipeline
-        ref: 4fdc6bc6c440b59fa619093dc248e6585647c054
+        ref: a29dbef6ed73a2520560fb5da49e25acc737c991
         path: pipeline
     - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
       with:
         python-version: '3.12'
+    - run: pip install pyyaml
     - name: Verify committed workflow
       run: python pipeline/scripts/verify_workflow.py pravah-demo-service
   freeze:
     needs:
     - validate
-    uses: nidhijd/pravah-pipeline/.github/workflows/freeze.yml@4fdc6bc6c440b59fa619093dc248e6585647c054
+    uses: nidhijd/pravah-pipeline/.github/workflows/freeze.yml@a29dbef6ed73a2520560fb5da49e25acc737c991
     with:
       product: pravah-demo-service
       repository: ${{ inputs.repository }}
@@ -54,7 +55,7 @@ jobs:
     - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
       with:
         repository: nidhijd/pravah-pipeline
-        ref: 4fdc6bc6c440b59fa619093dc248e6585647c054
+        ref: a29dbef6ed73a2520560fb5da49e25acc737c991
         path: pipeline
     - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
       with:
@@ -101,7 +102,7 @@ jobs:
   assemble:
     needs:
     - build
-    uses: nidhijd/pravah-pipeline/.github/workflows/assemble.yml@4fdc6bc6c440b59fa619093dc248e6585647c054
+    uses: nidhijd/pravah-pipeline/.github/workflows/assemble.yml@a29dbef6ed73a2520560fb5da49e25acc737c991
     with:
       product: pravah-demo-service
   stage-production:
@@ -111,7 +112,7 @@ jobs:
       group: pravah:pravah-demo-service:production
       queue: max
       cancel-in-progress: false
-    uses: nidhijd/pravah-pipeline/.github/workflows/stage.yml@4fdc6bc6c440b59fa619093dc248e6585647c054
+    uses: nidhijd/pravah-pipeline/.github/workflows/stage.yml@a29dbef6ed73a2520560fb5da49e25acc737c991
     name: production
     permissions:
       contents: write
