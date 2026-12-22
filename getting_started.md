@@ -65,7 +65,7 @@ Create `products/<product>.yml`. The file name must match `product:`.
 | `pipeline_revision` | Full 40-character `pravah-pipeline` commit id. |
 | `repositories` | Each app repo, `rebuild_on_merge`, and optional `pin`. |
 | `programs` | What runs, which repo, Dockerfile, and `deploy/...` settings path. |
-| `stages` | Ordered list. Each stage deploys and checks; the next stage runs only after the previous one passes in the same workflow run. For Docker, `host` is the Docker context name on your runner. |
+| `stages` | Ordered list. Each stage deploys and checks; the next stage runs only after the previous one passes in the same workflow run. For Docker, `host` is the Docker context name on your runner. Optional `program_ports` overrides host port mappings for that stage only (keeps app repos on one `deploy/*.yml`). |
 | `checks` | How you prove the stage is healthy after deploy (per stage). |
 
 Each application repo needs its own Dockerfile, `deploy/<program>.yml`, tests, and `.github/workflows/publish.yml`.
@@ -79,7 +79,7 @@ Register the runner on **pravah-products** (not on each application repo). Follo
 On the same machine:
 
 - Install Docker and ensure the runner user can run `docker`.
-- Create a Docker context per stage `host` in the product file (for example `pravah-demo-pre-prod` and `pravah-demo-prod`). Stage deploy uses `docker --context <host>`. Contexts may point at the same daemon with different names when ports differ per stage via `program_settings`.
+- Create a Docker context per stage `host` in the product file (for example `pravah-demo-pre-prod` and `pravah-demo-prod`). Stage deploy uses `docker --context <host>`. Context names are labels only: if two contexts point at the **same** Docker daemon, they share one host port space. Use different `program_ports` on a stage (in the product file) when both stacks run on one machine at once.
 
 Application **Publish** workflows stay on `ubuntu-latest` and do not use this runner.
 

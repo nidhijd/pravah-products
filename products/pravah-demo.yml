@@ -1,5 +1,5 @@
 product: pravah-demo
-pipeline_revision: "1ab73f32e3a17935a048029087e0a3bff1782888"
+pipeline_revision: "b15650f035020ffa3186e462be0b6982928797c6"
 repositories:
   - name: nidhijd/pravah-demo-library
     rebuild_on_merge: true
@@ -23,9 +23,11 @@ stages:
   - name: pre-prod
     deploy: docker
     host: pravah-demo-pre-prod
-    program_settings:
-      api: deploy/api-preprod.yml
-      web: deploy/web-preprod.yml
+    program_ports:
+      api:
+        - "9080:8080"
+      web:
+        - "9081:80"
     timeout_seconds: 120
     checks:
       - type: health
