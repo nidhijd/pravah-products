@@ -37,7 +37,14 @@ jobs:
           ref: ${{ steps.pipeline_pin.outputs.revision }}
           path: pipeline
       - run: pip install pyyaml
+      - id: publication
+        env:
+          EVENT_PAYLOAD: ${{ toJson(github.event.client_payload) }}
+          INPUT_REPOSITORY: ${{ inputs.repository }}
+          INPUT_COMMIT: ${{ inputs.commit }}
+          INPUT_RUN_ID: ${{ inputs.run_id }}
+        run: python scripts/publication_payload.py
       - env:
-          PRAVAH_PUBLICATION: ${{ toJson(github.event.client_payload) }}
+          PRAVAH_PUBLICATION: ${{ steps.publication.outputs.json }}
           GH_TOKEN: ${{ github.token }}
         run: python pipeline/scripts/route_job.py
