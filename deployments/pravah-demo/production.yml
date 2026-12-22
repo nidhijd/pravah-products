@@ -1,4 +1,4 @@
-state: applying
+state: restoring
 image: []
 previous_image: []
 image_origin: null
@@ -22,7 +22,10 @@ pending:
       path: ghcr.io/nidhijd/pravah-demo/web
       digest: sha256:73b4cfb65a90d299ded137b8010cfd433e21e6f97f5487297e0d9a45afeb2245
       settings_revision: 9d04d729730c5a0aabb4d475bf7db6b3456f98a3
-  restore_target: null
+  restore_target:
+    id: 1:0c38df052884bd855757b13b05e3f46675e805650c42223e232eafd291505143
+    id_version: 1
+    images: []
   target_identity: docker:pravah-runner
   configuration_revision: 1336841c898539701d27533b6606ee7d72404483
   run_id: '51017728896'
