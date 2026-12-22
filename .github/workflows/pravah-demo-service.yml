@@ -21,7 +21,7 @@ jobs:
     - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
       with:
         repository: nidhijd/pravah-pipeline
-        ref: 6b94820832ef87161912ee3dfb8c1ea18051bdf6
+        ref: ff50be80bdce9a968ea48fd79f6a0232168cd37e
         path: pipeline
     - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
       with:
@@ -32,7 +32,7 @@ jobs:
   freeze:
     needs:
     - validate
-    uses: nidhijd/pravah-pipeline/.github/workflows/freeze.yml@6b94820832ef87161912ee3dfb8c1ea18051bdf6
+    uses: nidhijd/pravah-pipeline/.github/workflows/freeze.yml@ff50be80bdce9a968ea48fd79f6a0232168cd37e
     with:
       product: pravah-demo-service
       repository: ${{ inputs.repository }}
@@ -55,7 +55,7 @@ jobs:
     - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
       with:
         repository: nidhijd/pravah-pipeline
-        ref: 6b94820832ef87161912ee3dfb8c1ea18051bdf6
+        ref: ff50be80bdce9a968ea48fd79f6a0232168cd37e
         path: pipeline
     - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
       with:
@@ -74,12 +74,14 @@ jobs:
         registry: ghcr.io
         username: ${{ github.actor }}
         password: ${{ github.token }}
-    - uses: docker/setup-buildx-action@bb05f3f5519dd87d3ba754cc423b652a5edd6d2c
+    - id: buildx
+      uses: docker/setup-buildx-action@bb05f3f5519dd87d3ba754cc423b652a5edd6d2c
     - id: push
       uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc
       env:
         DOCKER_BUILD_RECORD_UPLOAD: 'false'
       with:
+        builder: ${{ steps.buildx.outputs.name }}
         context: ${{ steps.prepare.outputs.context }}
         file: ${{ steps.prepare.outputs.file }}
         build-contexts: ${{ steps.prepare.outputs.build_contexts }}
@@ -102,7 +104,7 @@ jobs:
   assemble:
     needs:
     - build
-    uses: nidhijd/pravah-pipeline/.github/workflows/assemble.yml@6b94820832ef87161912ee3dfb8c1ea18051bdf6
+    uses: nidhijd/pravah-pipeline/.github/workflows/assemble.yml@ff50be80bdce9a968ea48fd79f6a0232168cd37e
     with:
       product: pravah-demo-service
   stage-production:
@@ -112,7 +114,7 @@ jobs:
       group: pravah:pravah-demo-service:production
       queue: max
       cancel-in-progress: false
-    uses: nidhijd/pravah-pipeline/.github/workflows/stage.yml@6b94820832ef87161912ee3dfb8c1ea18051bdf6
+    uses: nidhijd/pravah-pipeline/.github/workflows/stage.yml@ff50be80bdce9a968ea48fd79f6a0232168cd37e
     name: production
     permissions:
       contents: write
