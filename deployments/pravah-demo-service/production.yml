@@ -1,4 +1,4 @@
-state: ok
+state: applying
 image:
 - name: web
   path: ghcr.io/nidhijd/pravah-demo-service/web
@@ -6,11 +6,28 @@ image:
   settings_revision: 3b1cbb71e2a02375bc937a4a964a97c53be04bbe
 previous_image: []
 image_origin: deploy
-pending: null
-last_operation:
-  request_key: '50969414837'
-  operation_id: 1:2413d8c0f3ed362b47d3e350b6026e5af990598c429091a7bc1a9a4e53c0dda4
+pending:
+  request_key: '50999551634'
+  operation_id: 1:f1de14a70256d116ae9b7cdc6ff6a590a2c7e9780213b814003f1240c523d393
   kind: deploy
-  outcome: passed
-  release_id: 1:106604a238fec85863612fc2b5b38e106f73eed36c134b05658a770f84dd149d
-  run_id: '50969414837'
+  starting_release:
+    id: 1:106604a238fec85863612fc2b5b38e106f73eed36c134b05658a770f84dd149d
+    id_version: 1
+    images:
+    - name: web
+      path: ghcr.io/nidhijd/pravah-demo-service/web
+      digest: sha256:c8b8418fe863e9c396b58404d5a34c9ffec732a98f80220a04f126d011474c20
+      settings_revision: 3b1cbb71e2a02375bc937a4a964a97c53be04bbe
+  proposed_release:
+    id: 1:c19b18a4cca99474c1737ea4e895c44389b9e81d37538fde0356e41a86669f84
+    id_version: 1
+    images:
+    - name: web
+      path: ghcr.io/nidhijd/pravah-demo-service/web
+      digest: sha256:ef46f3b1c6aadaecb019f4ba275773b36897c9d65bb4672a50c87e7e4c447f0a
+      settings_revision: 8611d298ba5332a9fc489bbb21a027ed2b9cf9a6
+  restore_target: null
+  target_identity: docker:pravah-runner
+  configuration_revision: c3ac5f482ffb5a9e0d15d87dd805cc025dafe935
+  run_id: '50999551634'
+last_operation: null
