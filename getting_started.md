@@ -79,7 +79,7 @@ Register the runner on **pravah-products** (not on each application repo). Follo
 On the same machine:
 
 - Install Docker and ensure the runner user can run `docker`.
-- Create a Docker context whose name matches `host` in the product file. Stage deploy uses `docker --context <host>`.
+- Create a Docker context per stage `host` in the product file (for example `pravah-demo-pre-prod` and `pravah-demo-prod`). Stage deploy uses `docker --context <host>`. Contexts may point at the same daemon with different names when ports differ per stage via `program_settings`.
 
 Application **Publish** workflows stay on `ubuntu-latest` and do not use this runner.
 

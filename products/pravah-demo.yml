@@ -1,5 +1,5 @@
 product: pravah-demo
-pipeline_revision: "cdd719b16e6860005acb3f2b47e8c5a629ae88b6"
+pipeline_revision: "1ab73f32e3a17935a048029087e0a3bff1782888"
 repositories:
   - name: nidhijd/pravah-demo-library
     rebuild_on_merge: true
@@ -22,20 +22,23 @@ programs:
 stages:
   - name: pre-prod
     deploy: docker
-    host: pravah-runner
+    host: pravah-demo-pre-prod
+    program_settings:
+      api: deploy/api-preprod.yml
+      web: deploy/web-preprod.yml
     timeout_seconds: 120
     checks:
       - type: health
-        address: http://127.0.0.1:8080/health
+        address: http://127.0.0.1:9080/health
         status: 200
         retry_seconds: 10
       - type: health
-        address: http://127.0.0.1:8081/
+        address: http://127.0.0.1:9081/
         status: 200
         retry_seconds: 10
   - name: production
     deploy: docker
-    host: pravah-runner
+    host: pravah-demo-prod
     timeout_seconds: 120
     checks:
       - type: health
