@@ -1,0 +1,35 @@
+product: pravah-demo
+pipeline_revision: "57687bd18b09afcb743e1739d4fd4e9efe47f1c9"
+repositories:
+  - name: nidhijd/pravah-demo-library
+    rebuild_on_merge: true
+  - name: nidhijd/pravah-demo-service
+    rebuild_on_merge: true
+  - name: nidhijd/pravah-demo-frontend
+    rebuild_on_merge: true
+programs:
+  - name: api
+    repository: nidhijd/pravah-demo-service
+    dependencies:
+      - nidhijd/pravah-demo-library
+    dockerfile: Dockerfile
+    settings: deploy/api.yml
+  - name: web
+    repository: nidhijd/pravah-demo-frontend
+    dependencies: []
+    dockerfile: Dockerfile
+    settings: deploy/web.yml
+stages:
+  - name: production
+    deploy: docker
+    host: pravah-runner
+    timeout_seconds: 120
+    checks:
+      - type: health
+        address: http://127.0.0.1:8080/health
+        status: 200
+        retry_seconds: 10
+      - type: health
+        address: http://127.0.0.1:8081/
+        status: 200
+        retry_seconds: 10
