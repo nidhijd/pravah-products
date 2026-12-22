@@ -1,0 +1,43 @@
+name: Route publication
+
+on:
+  repository_dispatch:
+    types:
+      - pravah-publication
+
+permissions:
+  contents: read
+  actions: write
+
+jobs:
+  route:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: "3.12"
+      - id: pipeline_pin
+        run: |
+          import os
+          import pathlib
+          import yaml
+          revisions = {
+              yaml.safe_load(path.read_text(encoding="utf-8"))["pipeline_revision"]
+              for path in pathlib.Path("products").glob("*.yml")
+          }
+          if len(revisions) != 1:
+              raise SystemExit("route needs every product file to pin the same pipeline_revision")
+          revision = next(iter(revisions))
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as handle:
+              handle.write(f"revision={revision}\n")
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          repository: ${{ github.repository_owner }}/pravah-pipeline
+          ref: ${{ steps.pipeline_pin.outputs.revision }}
+          path: pipeline
+      - run: pip install pyyaml
+      - env:
+          PRAVAH_PUBLICATION: ${{ toJson(github.event.client_payload) }}
+          GH_TOKEN: ${{ github.token }}
+        run: python pipeline/scripts/route_job.py

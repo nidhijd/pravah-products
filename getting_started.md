@@ -31,6 +31,16 @@ Add `products/<product>.yml`. The file name must match `product:`.
 
 The application repository keeps its own Dockerfile, `deploy/<program>.yml`, tests, and `.github/workflows/publish.yml`.
 
+## Router
+
+`route.yml` listens for `repository_dispatch` events of type `pravah-publication`. It selects every product whose repository entry uses `rebuild_on_merge: true` for the published repository, then dispatches that product workflow on `main` with `repository` and `commit` inputs.
+
+Each product file must pin the same `pipeline_revision` while `route.yml` is in use. After you add router support in `pravah-pipeline`, push that commit, set every product pin to it, and push `route.yml` with this repository.
+
+In each application repository that publishes on merge, add a repository secret named `PRAVAH_ROUTER_TOKEN`. Use a classic personal access token that can dispatch events to this repository. The publish workflow sends the event after it creates a new `sha-<commit>` tag.
+
+A manual **Run workflow** on a product still works without a publication event. Leave `repository` and `commit` empty to freeze the newest published commits.
+
 ## Update a product to a new pravah-pipeline commit
 
 Each product calls the `pravah-pipeline` commit named in its `pipeline_revision`. Pushing a new `pravah-pipeline` commit does not change any product. Update one product at a time.
