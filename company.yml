@@ -1,4 +1,4 @@
 ghcr_organization: nidhijd
 allowed_targets: [docker]
-notification_channel: demo
+notification_channel: pravah-notifications
 default_deadline_seconds: 60

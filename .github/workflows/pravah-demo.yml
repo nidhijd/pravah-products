@@ -123,3 +123,27 @@ jobs:
       product: pravah-demo
       stage: production
       release: ${{ needs.assemble.outputs.release }}
+    secrets: inherit
+  notify-failure:
+    needs:
+    - validate
+    - freeze
+    - build
+    - assemble
+    - stage-production
+    if: ${{ failure() }}
+    runs-on: self-hosted
+    steps:
+    - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+    - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      with:
+        repository: nidhijd/pravah-pipeline
+        ref: 57687bd18b09afcb743e1739d4fd4e9efe47f1c9
+        path: pipeline
+    - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+      with:
+        python-version: '3.12'
+    - env:
+        PRAVAH_PRODUCT: pravah-demo
+        PRAVAH_NOTIFICATION_WEBHOOK: ${{ secrets.PRAVAH_NOTIFICATION_WEBHOOK }}
+      run: python pipeline/scripts/notify_failure.py --step pipeline --reason "Product release failed; inspect the failed job in this workflow run."
