@@ -1,5 +1,5 @@
 product: pravah-demo-service
-pipeline_revision: "6c0f52d70f23c128e2a52d3cb3b9c679da97a694"
+pipeline_revision: "6b94820832ef87161912ee3dfb8c1ea18051bdf6"
 repositories:
   - name: nidhijd/pravah-demo-service
     rebuild_on_merge: true
