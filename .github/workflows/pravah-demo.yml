@@ -108,9 +108,25 @@ jobs:
     uses: nidhijd/pravah-pipeline/.github/workflows/assemble.yml@cdd719b16e6860005acb3f2b47e8c5a629ae88b6
     with:
       product: pravah-demo
-  stage-production:
+  stage-pre-prod:
     needs:
     - assemble
+    concurrency:
+      group: pravah:pravah-demo:pre-prod
+      queue: max
+      cancel-in-progress: false
+    uses: nidhijd/pravah-pipeline/.github/workflows/stage.yml@cdd719b16e6860005acb3f2b47e8c5a629ae88b6
+    name: pre-prod
+    permissions:
+      contents: write
+    with:
+      product: pravah-demo
+      stage: pre-prod
+      release: ${{ needs.assemble.outputs.release }}
+    secrets: inherit
+  stage-production:
+    needs:
+    - stage-pre-prod
     concurrency:
       group: pravah:pravah-demo:production
       queue: max
@@ -122,7 +138,8 @@ jobs:
     with:
       product: pravah-demo
       stage: production
-      release: ${{ needs.assemble.outputs.release }}
+      release: ${{ needs.stage-pre-prod.outputs.release }}
+      predecessor_operation: ${{ needs.stage-pre-prod.outputs.operation_id }}
     secrets: inherit
   notify-failure:
     needs:
@@ -130,6 +147,7 @@ jobs:
     - freeze
     - build
     - assemble
+    - stage-pre-prod
     - stage-production
     if: ${{ failure() }}
     runs-on: self-hosted
@@ -153,6 +171,7 @@ jobs:
     - freeze
     - build
     - assemble
+    - stage-pre-prod
     - stage-production
     if: ${{ success() }}
     runs-on: self-hosted

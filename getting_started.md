@@ -49,10 +49,12 @@ Edit `company.yml`.
 | --- | --- |
 | `ghcr_organization` | GitHub owner for `pravah-pipeline` and container images. |
 | `allowed_targets` | Deploy types you allow (for example `docker`). |
-| `notification_channel` | Channel name for failure alerts. |
+| `notification_channel` | Logical channel name for deploy alerts (maps to webhook config below). |
 | `default_deadline_seconds` | Company default when a job needs a deadline. |
 
 Each product pins its own `pipeline_revision`. That is not set in `company.yml`.
+
+**Slack or Teams:** add repository secret **`PRAVAH_NOTIFICATION_WEBHOOK`** on `pravah-products` (incoming webhook URL). Failures and a successful run end use it. Runner env vars still work as a fallback; see `pravah-pipeline` notify docs in code.
 
 ## Add a product
 
@@ -63,8 +65,8 @@ Create `products/<product>.yml`. The file name must match `product:`.
 | `pipeline_revision` | Full 40-character `pravah-pipeline` commit id. |
 | `repositories` | Each app repo, `rebuild_on_merge`, and optional `pin`. |
 | `programs` | What runs, which repo, Dockerfile, and `deploy/...` settings path. |
-| `stages` | Deploy order. For Docker, `host` is the Docker context name on your runner. |
-| `checks` | How you prove the stage is healthy after deploy. |
+| `stages` | Ordered list. Each stage deploys and checks; the next stage runs only after the previous one passes in the same workflow run. For Docker, `host` is the Docker context name on your runner. |
+| `checks` | How you prove the stage is healthy after deploy (per stage). |
 
 Each application repo needs its own Dockerfile, `deploy/<program>.yml`, tests, and `.github/workflows/publish.yml`.
 
@@ -103,10 +105,10 @@ Setup:
 2. Use the same `pipeline_revision` in every product file while the router is enabled (`scripts/pipeline_pin.py` enforces this).
 3. On each app repo, add Actions secret **`PRAVAH_ROUTER_TOKEN`**: a PAT that can dispatch events to this repository (classic token with **`repo`** scope is the usual choice for private repos).
 
-Helpers (optional):
+Helpers:
 
 - `gh secret set PRAVAH_ROUTER_TOKEN --repo <owner>/<app> --body <token>`
-- `python scripts\set_router_secrets.py` after `pip install pyyaml` and `ROUTER_PAT` is set (lists targets with `--dry-run`)
+- `python scripts\set_router_secrets.py` — sets the token on every `rebuild_on_merge` repo from product files (`ROUTER_PAT` or `GITHUB_TOKEN` with admin access; use `--dry-run` to list repos)
 
 ## Change the pipeline version for one product
 

@@ -20,6 +20,19 @@ programs:
     dockerfile: Dockerfile
     settings: deploy/web.yml
 stages:
+  - name: pre-prod
+    deploy: docker
+    host: pravah-runner
+    timeout_seconds: 120
+    checks:
+      - type: health
+        address: http://127.0.0.1:8080/health
+        status: 200
+        retry_seconds: 10
+      - type: health
+        address: http://127.0.0.1:8081/
+        status: 200
+        retry_seconds: 10
   - name: production
     deploy: docker
     host: pravah-runner
