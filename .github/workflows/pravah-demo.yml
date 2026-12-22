@@ -21,7 +21,7 @@ jobs:
     - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
       with:
         repository: nidhijd/pravah-pipeline
-        ref: 57687bd18b09afcb743e1739d4fd4e9efe47f1c9
+        ref: d6af2c9474757cb8c288dd636d79ea4bd1d7528a
         path: pipeline
     - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
       with:
@@ -32,7 +32,7 @@ jobs:
   freeze:
     needs:
     - validate
-    uses: nidhijd/pravah-pipeline/.github/workflows/freeze.yml@57687bd18b09afcb743e1739d4fd4e9efe47f1c9
+    uses: nidhijd/pravah-pipeline/.github/workflows/freeze.yml@d6af2c9474757cb8c288dd636d79ea4bd1d7528a
     with:
       product: pravah-demo
       repository: ${{ inputs.repository }}
@@ -56,7 +56,7 @@ jobs:
     - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
       with:
         repository: nidhijd/pravah-pipeline
-        ref: 57687bd18b09afcb743e1739d4fd4e9efe47f1c9
+        ref: d6af2c9474757cb8c288dd636d79ea4bd1d7528a
         path: pipeline
     - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
       with:
@@ -105,7 +105,7 @@ jobs:
   assemble:
     needs:
     - build
-    uses: nidhijd/pravah-pipeline/.github/workflows/assemble.yml@57687bd18b09afcb743e1739d4fd4e9efe47f1c9
+    uses: nidhijd/pravah-pipeline/.github/workflows/assemble.yml@d6af2c9474757cb8c288dd636d79ea4bd1d7528a
     with:
       product: pravah-demo
   stage-production:
@@ -115,7 +115,7 @@ jobs:
       group: pravah:pravah-demo:production
       queue: max
       cancel-in-progress: false
-    uses: nidhijd/pravah-pipeline/.github/workflows/stage.yml@57687bd18b09afcb743e1739d4fd4e9efe47f1c9
+    uses: nidhijd/pravah-pipeline/.github/workflows/stage.yml@d6af2c9474757cb8c288dd636d79ea4bd1d7528a
     name: production
     permissions:
       contents: write
@@ -138,7 +138,7 @@ jobs:
     - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
       with:
         repository: nidhijd/pravah-pipeline
-        ref: 57687bd18b09afcb743e1739d4fd4e9efe47f1c9
+        ref: d6af2c9474757cb8c288dd636d79ea4bd1d7528a
         path: pipeline
     - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
       with:
