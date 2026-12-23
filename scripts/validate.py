@@ -110,6 +110,10 @@ def main(argv: list[str]) -> None:
             errors.append(str(error))
 
     for path in tracked:
+        if path.startswith("deployments/"):
+            errors.append(f"{path}: stage records belong on the deployments branch, not on this branch")
+
+    for path in tracked:
         if path.startswith(".github/workflows/") and path not in expected_workflows:
             errors.append(f"{path}: no products/{Path(path).stem}.yml declares this workflow")
 

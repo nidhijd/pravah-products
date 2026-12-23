@@ -1,6 +1,6 @@
 # Develop pravah-products
 
-This repository holds configuration. It has no unit tests.
+`main` in this repository holds configuration. Stage records live on the `deployments` branch. It has no unit tests.
 
 ## Change
 
