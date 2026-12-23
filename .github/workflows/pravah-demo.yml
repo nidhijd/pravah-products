@@ -21,7 +21,7 @@ jobs:
     - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
       with:
         repository: nidhijd/pravah-pipeline
-        ref: 99bbf67b8cbb2292b756a9aef897a66cca8e0e36
+        ref: a0db3a3ab0f73954fa8c1e0852353dd4e9141755
         path: pipeline
     - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
       with:
@@ -32,7 +32,7 @@ jobs:
   freeze:
     needs:
     - validate
-    uses: nidhijd/pravah-pipeline/.github/workflows/freeze.yml@99bbf67b8cbb2292b756a9aef897a66cca8e0e36
+    uses: nidhijd/pravah-pipeline/.github/workflows/freeze.yml@a0db3a3ab0f73954fa8c1e0852353dd4e9141755
     with:
       product: pravah-demo
       repository: ${{ inputs.repository }}
@@ -56,7 +56,7 @@ jobs:
     - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
       with:
         repository: nidhijd/pravah-pipeline
-        ref: 99bbf67b8cbb2292b756a9aef897a66cca8e0e36
+        ref: a0db3a3ab0f73954fa8c1e0852353dd4e9141755
         path: pipeline
     - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
       with:
@@ -105,7 +105,7 @@ jobs:
   assemble:
     needs:
     - build
-    uses: nidhijd/pravah-pipeline/.github/workflows/assemble.yml@99bbf67b8cbb2292b756a9aef897a66cca8e0e36
+    uses: nidhijd/pravah-pipeline/.github/workflows/assemble.yml@a0db3a3ab0f73954fa8c1e0852353dd4e9141755
     with:
       product: pravah-demo
   stage-pre-prod:
@@ -115,7 +115,7 @@ jobs:
       group: pravah:pravah-demo:pre-prod
       queue: max
       cancel-in-progress: false
-    uses: nidhijd/pravah-pipeline/.github/workflows/stage.yml@99bbf67b8cbb2292b756a9aef897a66cca8e0e36
+    uses: nidhijd/pravah-pipeline/.github/workflows/stage.yml@a0db3a3ab0f73954fa8c1e0852353dd4e9141755
     name: pre-prod
     permissions:
       contents: write
@@ -131,7 +131,7 @@ jobs:
       group: pravah:pravah-demo:production
       queue: max
       cancel-in-progress: false
-    uses: nidhijd/pravah-pipeline/.github/workflows/stage.yml@99bbf67b8cbb2292b756a9aef897a66cca8e0e36
+    uses: nidhijd/pravah-pipeline/.github/workflows/stage.yml@a0db3a3ab0f73954fa8c1e0852353dd4e9141755
     name: production
     permissions:
       contents: write
@@ -156,7 +156,7 @@ jobs:
     - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
       with:
         repository: nidhijd/pravah-pipeline
-        ref: 99bbf67b8cbb2292b756a9aef897a66cca8e0e36
+        ref: a0db3a3ab0f73954fa8c1e0852353dd4e9141755
         path: pipeline
     - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
       with:
@@ -180,7 +180,7 @@ jobs:
     - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
       with:
         repository: nidhijd/pravah-pipeline
-        ref: 99bbf67b8cbb2292b756a9aef897a66cca8e0e36
+        ref: a0db3a3ab0f73954fa8c1e0852353dd4e9141755
         path: pipeline
     - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
       with:
@@ -188,5 +188,5 @@ jobs:
     - env:
         PRAVAH_PRODUCT: pravah-demo
         PRAVAH_NOTIFICATION_WEBHOOK: ${{ secrets.PRAVAH_NOTIFICATION_WEBHOOK }}
-        PRAVAH_RELEASE_ID: ${{ needs.stage-production.outputs.release }}
+        PRAVAH_RELEASE_ID: ${{ needs.stage-production.outputs.release_id }}
       run: python pipeline/scripts/notify_success.py --step pipeline
