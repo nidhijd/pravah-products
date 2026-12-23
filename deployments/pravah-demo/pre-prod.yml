@@ -2,19 +2,27 @@ state: ok
 image:
 - name: api
   path: ghcr.io/nidhijd/pravah-demo/api
+  digest: sha256:efbda41d2a95a091f561b48b60dc5951e003ff0cb90edcc445c5827156130787
+  settings_revision: e29539e83c556758cdee3be6d42edcc0153cdcd9
+- name: web
+  path: ghcr.io/nidhijd/pravah-demo/web
+  digest: sha256:7d5bcb09ff3f7b3d3c36dee590f396623b5126fc79076ced8689f84fcf2700cd
+  settings_revision: 0543bbd823fb9ed5ee3bc6985e1ad564e08499f9
+previous_image:
+- name: api
+  path: ghcr.io/nidhijd/pravah-demo/api
   digest: sha256:cdf44b59cbfc22a68f14eee732c121ed5b9271746b41f56b7a036b13d694a078
   settings_revision: e29539e83c556758cdee3be6d42edcc0153cdcd9
 - name: web
   path: ghcr.io/nidhijd/pravah-demo/web
   digest: sha256:93613f2c5a327b5325a6ddb31d597739e0e4aae6dba2364ef39a375607717514
   settings_revision: 0543bbd823fb9ed5ee3bc6985e1ad564e08499f9
-previous_image: []
 image_origin: deploy
 pending: null
 last_operation:
-  request_key: '51078054439'
-  operation_id: 1:1fde44765f4161f5c365474972ef3c081bb86f7569280aaf969aabc480c95ed7
+  request_key: '51248483053'
+  operation_id: 1:795bf3c7c3d651b38a7f9024d8704d2e5dd1b877540fb1d05c196d0e008eb0a6
   kind: deploy
   outcome: passed
-  release_id: 1:526cf0b6355bbec05b3af83b5dd79d6854a85ac31f7a781d81788577b8cb6796
-  run_id: '51078054439'
+  release_id: 1:cf8000c1c798478c1665cd75d665681794cae4a649d4852f73b6c71a82a4646f
+  run_id: '51248483053'
