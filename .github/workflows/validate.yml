@@ -1,0 +1,41 @@
+name: Validate configuration
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+    paths:
+      - company.yml
+      - products/**
+      - .github/workflows/**
+      - scripts/**
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: validate-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    name: validate
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: "3.12"
+      - id: pipeline_pin
+        run: python scripts/pipeline_pin.py
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          repository: ${{ steps.pipeline_pin.outputs.organization }}/pravah-pipeline
+          ref: ${{ steps.pipeline_pin.outputs.revision }}
+          path: pipeline
+          persist-credentials: false
+      - run: pip install pyyaml
+      - name: Validate configuration and generated workflows
+        run: python scripts/validate.py pipeline

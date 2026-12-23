@@ -1,6 +1,6 @@
 # Getting started with pravah-products
 
-This repository holds company settings, one product file per application, the generated workflow for that product, and deployment stage records. Edit the YAML and regenerate workflows. Do not edit a generated workflow by hand.
+This repository holds company settings, one product file per application, and the generated workflow for that product on `main`. Deployment stage records live on the `deployments` branch. Edit the YAML and regenerate workflows. Do not edit a generated workflow by hand.
 
 For day-to-day development on this repo, see [development.md](development.md).
 
